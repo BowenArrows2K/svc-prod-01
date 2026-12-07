@@ -16,6 +16,13 @@ http:
       service: proxmox-svc
       tls:
         certResolver: cloudflare
+    proxmox2-rtr:
+      entryPoints:
+        - websecure
+      rule: "Host(`prx-prod-2.home.bowenarrows.net`)"
+      service: proxmox2-svc
+      tls:
+        certResolver: cloudflare
 
   middlewares:
     pihole-redirectregex:
@@ -33,3 +40,7 @@ http:
       loadBalancer:
         servers:
         - url: https://10.69.1.11:8006
+    proxmox2-svc:
+      loadBalancer:
+        servers:
+        - url: https://10.69.1.14:8006
